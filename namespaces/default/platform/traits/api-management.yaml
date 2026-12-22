@@ -1,4 +1,4 @@
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Trait
 metadata:
   name: api-configuration
@@ -65,7 +65,7 @@ spec:
           type: Static
           static:
             hosts:
-              - host: api-platform-default-gateway-router.openchoreo-data-plane
+              - host: api-platform-default-gateway-router.openriti-data-plane
                 port: 8080
 
     # Create RestAPI resource

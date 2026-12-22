@@ -1,6 +1,6 @@
 # GitOps Workflows
 
-This directory contains OpenChoreo Workflow definitions that automate building, releasing, and promoting components through a GitOps-driven CI/CD pipeline.
+This directory contains OpenRiti Workflow definitions that automate building, releasing, and promoting components through a GitOps-driven CI/CD pipeline.
 
 ## Available Workflows overview
 
@@ -12,11 +12,11 @@ This directory contains OpenChoreo Workflow definitions that automate building, 
 | [bulk-gitops-release](#bulk-gitops-release) | Promote existing releases to a target environment | N/A (no build) |
 
 > [!NOTE]  
-> To learn more about how OpenChoreo workflows work, please refer to the [documentation](https://openchoreo.dev/).
+> To learn more about how OpenRiti workflows work, please refer to the [documentation](https://openriti.dev/).
 
 ## Build and Release Workflows
 
-The following build-and-release workflows automate the build and deployment of OpenChoreo components in a GitOps setup:
+The following build-and-release workflows automate the build and deployment of OpenRiti components in a GitOps setup:
 
 1. [docker-gitops-release](#docker-gitops-release)
 2. [google-cloud-buildpacks-gitops-release](#google-cloud-buildpacks-gitops-release)
@@ -81,7 +81,7 @@ Use when your source repository has a **Dockerfile**.
 Save the following manifest as `docker-gitops-release-run.yaml`, update the repository, commit, and path values for your component, and run `kubectl apply -f docker-gitops-release-run.yaml`.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowRun
 metadata:
   name: greeter-build-001
@@ -94,7 +94,7 @@ spec:
       componentName: greeter-service
       projectName: demo-project
       repository:
-        url: https://github.com/openchoreo/sample-workloads.git
+        url: https://github.com/openriti-platform/sample-workloads.git
         revision:
           branch: main
           commit: "abc1234"
@@ -132,7 +132,7 @@ Supported languages: Go, Java (Maven/Gradle), Node.js, Python, .NET Core, Ruby, 
 **Example WorkflowRun manifest:**
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowRun
 metadata:
   name: reading-list-build-001
@@ -145,7 +145,7 @@ spec:
       componentName: reading-list-service
       projectName: demo-project
       repository:
-        url: https://github.com/openchoreo/sample-workloads.git
+        url: https://github.com/openriti-platform/sample-workloads.git
         revision:
           branch: main
           commit: "abc1234"
@@ -182,7 +182,7 @@ Use for **React and SPA** applications. Builds the app with Node.js, packages it
 **Example WorkflowRun manifest:**
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowRun
 metadata:
   name: frontend-build-001
@@ -195,7 +195,7 @@ spec:
       componentName: frontend
       projectName: demo-project
       repository:
-        url: https://github.com/openchoreo/sample-workloads.git
+        url: https://github.com/openriti-platform/sample-workloads.git
         revision:
           branch: main
           commit: "abc1234"
@@ -211,7 +211,7 @@ spec:
 
 ## Promotion Workflow
 
-This sample workflow automates the promotion of components from one environment to another in an OpenChoreo GitOps setup.
+This sample workflow automates the promotion of components from one environment to another in an OpenRiti GitOps setup.
 
 > [!TIP]
 > This workflow requires a `gitops-token` stored in a `ClusterSecretStore` to push branches and create PRs in the GitOps repository.
@@ -237,7 +237,7 @@ This workflow can be used to promote all components in a namespace or all compon
 **Example WorkflowRun manifest for promoting a single project to staging:**
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowRun
 metadata:
   name: promote-doclet-staging-001
@@ -260,7 +260,7 @@ spec:
 **Example WorkflowRun manifest for promoting all components**
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowRun
 metadata:
   name: promote-all-prod-001

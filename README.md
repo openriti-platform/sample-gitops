@@ -1,6 +1,6 @@
 # Sample GitOps for OpenRiti
 
-This repository demonstrates how to use [OpenRiti](https://openriti.dev/) (formerly OpenChoreo) in a GitOps-driven workflow. It includes workflow definitions, platform resources, and CD tool configurations to build and deploy sample components using OpenChoreo's CI/CD capabilities.
+This repository demonstrates how to use [OpenRiti](https://openriti.dev/) (formerly OpenChoreo) in a GitOps-driven workflow. It includes workflow definitions, platform resources, and CD tool configurations to build and deploy sample components using OpenRiti's CI/CD capabilities.
 
 ## Table of Contents
 
@@ -17,23 +17,23 @@ The repository separates platform-level resources from application resources:
 
 ```
 .
-├── flux/                                    # Flux CD configuration
-│   ├── gitrepository.yaml                  # Repository pointer
-│   ├── namespaces-kustomization.yaml       # Namespace syncing
-│   ├── platform-shared-kustomization.yaml  # Cluster resources
-│   ├── oc-demo-platform-kustomization.yaml # Platform resources
-│   └── oc-demo-projects-kustomization.yaml # Application resources
-├── platform-shared/                        # Cluster-scoped resources
+├── flux/                                     # Flux CD configuration
+│   ├── gitrepository.yaml                    # Repository pointer
+│   ├── namespaces-kustomization.yaml         # Namespace syncing
+│   ├── platform-shared-kustomization.yaml    # Cluster resources
+│   ├── riti-demo-platform-kustomization.yaml # Platform resources
+│   └── riti-demo-projects-kustomization.yaml # Application resources
+├── platform-shared/                          # Cluster-scoped resources
 │   └── cluster-workflow-templates/
 │       └── argo/
 │           ├── docker-with-gitops-release.yaml
 │           ├── google-cloud-buildpacks-gitops-release-template.yaml
 │           ├── react-gitops-release-template.yaml
 │           └── bulk-gitops-release-template.yaml
-└── namespaces/                             # Namespace-scoped resources
+└── namespaces/                               # Namespace-scoped resources
     └── <namespace>/
         ├── namespace.yaml
-        ├── platform/                       # Platform team resources
+        ├── platform/                         # Platform team resources
         │   ├── infra/
         │   │   ├── deployment-pipelines/
         │   │   │   └── standard.yaml
@@ -55,7 +55,7 @@ The repository separates platform-level resources from application resources:
         │       ├── docker-with-gitops.yaml
         │       ├── google-cloud-buildpacks-gitops-release.yaml
         │       └── react-gitops-release.yaml
-        └── projects/                       # Development team resources
+        └── projects/                         # Development team resources
             └── <project-name>/
                 ├── project.yaml
                 └── components/
@@ -78,7 +78,7 @@ The repository separates platform-level resources from application resources:
 
 ## Available Workflows for Automation
 
-This repository includes OpenChoreo Workflow definitions that automate the end-to-end GitOps lifecycle — building container images, releasing components, and promoting them across environments — all driven through pull requests:
+This repository includes OpenRiti Workflow definitions that automate the end-to-end GitOps lifecycle — building container images, releasing components, and promoting them across environments — all driven through pull requests:
 
 | Workflow | When to Use |
 |---|---|
@@ -97,10 +97,10 @@ For detailed parameters and usage examples, see the [workflows README](./namespa
 
 ## Key Concepts
 
-Deploying a component to an environment in OpenChoreo requires the following resources:
+Deploying a component to an environment in OpenRiti requires the following resources:
 
 1. **ComponentRelease** — an immutable snapshot capturing the exact Component state, ComponentType, and Workload at a specific point in time.
-2. **ReleaseBinding** — binds a ComponentRelease to a specific Environment, triggering OpenChoreo to render and deploy the actual Kubernetes resources (Deployment, Service, etc.).
+2. **ReleaseBinding** — binds a ComponentRelease to a specific Environment, triggering OpenRiti to render and deploy the actual Kubernetes resources (Deployment, Service, etc.).
 
 In a GitOps workflow, all resources are committed as YAML manifests. The build-and-release workflows generate these manifests and create pull requests. Once merged, the CD tool automatically synchronizes them to the cluster.
 

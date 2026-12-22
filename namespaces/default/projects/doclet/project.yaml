@@ -1,11 +1,11 @@
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Project
 metadata:
   annotations:
-    openchoreo.dev/description: Doclet - Anonymous Real-time Collaborative Editor
-    openchoreo.dev/display-name: Doclet
+    openriti.dev/description: Doclet - Anonymous Real-time Collaborative Editor
+    openriti.dev/display-name: Doclet
   labels:
-    openchoreo.dev/name: doclet
+    openriti.dev/name: doclet
   name: doclet
   namespace: default
 spec:

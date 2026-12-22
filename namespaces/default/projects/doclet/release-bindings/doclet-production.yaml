@@ -1,11 +1,11 @@
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ProjectReleaseBinding
 metadata:
   name: doclet-production
   namespace: default
   labels:
-    openchoreo.dev/project: doclet
-    openchoreo.dev/environment: production
+    openriti.dev/project: doclet
+    openriti.dev/environment: production
 spec:
   owner:
     projectName: doclet

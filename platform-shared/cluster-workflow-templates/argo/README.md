@@ -1,6 +1,6 @@
 # Cluster Workflow Templates
 
-This directory contains [Argo Workflows ClusterWorkflowTemplates](https://argo-workflows.readthedocs.io/en/latest/cluster-workflow-templates/) that implement the step-by-step logic for OpenChoreo GitOps workflows.
+This directory contains [Argo Workflows ClusterWorkflowTemplates](https://argo-workflows.readthedocs.io/en/latest/cluster-workflow-templates/) that implement the step-by-step logic for OpenRiti GitOps workflows.
 
 ## Templates
 
@@ -28,8 +28,8 @@ Workflow CR (parameters, secrets, schema)
 | Image | Purpose |
 |---|---|
 | `alpine/git` | Git clone, branch, commit, push operations |
-| `ghcr.io/openchoreo/podman-runner:v1.3` | Docker image build and push (Podman) |
-| `ghcr.io/openchoreo/buildpacks-runner:v1.0` | Google Cloud Buildpacks build |
-| `ghcr.io/openchoreo/openchoreo-cli:latest-dev` | `occ` CLI for generating Workload, ComponentRelease, ReleaseBinding |
+| `ghcr.io/openriti-platform/podman-runner:v1.3` | Docker image build and push (Podman) |
+| `ghcr.io/openriti-platform/buildpacks-runner:v1.0` | Google Cloud Buildpacks build |
+| `ghcr.io/openriti-platform/openriti-cli:latest-dev` | `occ` CLI for generating Workload, ComponentRelease, ReleaseBinding |
 | `node:<version>-alpine` | React application build |
 | `alpine:latest` | Workload descriptor extraction |

@@ -1,11 +1,11 @@
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ProjectReleaseBinding
 metadata:
   name: doclet-staging
   namespace: default
   labels:
-    openchoreo.dev/project: doclet
-    openchoreo.dev/environment: staging
+    openriti.dev/project: doclet
+    openriti.dev/environment: staging
 spec:
   owner:
     projectName: doclet

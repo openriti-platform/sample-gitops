@@ -1,13 +1,13 @@
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Environment
 metadata:
   name: production
   namespace: default
   annotations:
-    openchoreo.dev/display-name: Production
-    openchoreo.dev/description: Production environment for live workloads
+    openriti.dev/display-name: Production
+    openriti.dev/description: Production environment for live workloads
   labels:
-    openchoreo.dev/name: production
+    openriti.dev/name: production
 spec:
   dataPlaneRef:
     kind: ClusterDataPlane

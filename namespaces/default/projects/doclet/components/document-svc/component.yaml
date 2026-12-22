@@ -1,4 +1,4 @@
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: document-svc
@@ -20,7 +20,7 @@ spec:
       componentName: "document-svc"
       projectName: "doclet"
       repository:
-        url: "https://github.com/openchoreo/sample-workloads.git"
+        url: "https://github.com/openriti-platform/sample-workloads.git"
         revision:
           branch: "main"
         appPath: "/project-doclet-app/service-go-document"
