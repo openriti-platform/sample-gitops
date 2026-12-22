@@ -1,10 +1,10 @@
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workflow
 metadata:
   name: google-cloud-buildpacks-gitops-release
   namespace: default
   annotations:
-    openchoreo.dev/description: "Google Cloud Buildpacks workflow that builds a container image and performs GitOps release in a single workflow"
+    openriti.dev/description: "Google Cloud Buildpacks workflow that builds a container image and performs GitOps release in a single workflow"
 spec:
   # Template Variable Reference (processed by controller):
   # ${metadata.workflowRunName}  - WorkflowRun CR name
@@ -100,7 +100,7 @@ spec:
             value: ${parameters.buildpacks.env}
           # PE-controlled hardcoded parameters
           - name: gitops-repo-url
-            value: https://github.com/openchoreo/sample-gitops # Replace with your gitops repository URL
+            value: https://github.com/openriti-platform/sample-gitops # Replace with your gitops repository URL
           - name: gitops-branch
             value: main
           # GitOps git secret (for private repos and PR creation)

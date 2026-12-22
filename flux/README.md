@@ -1,12 +1,12 @@
 # GitOps with Flux CD
 
-This tutorial walks through setting up a complete GitOps workflow using OpenChoreo and Flux CD with this sample-gitops repository. You will configure Flux for resource synchronization, build and deploy a multi-component application using OpenChoreo Workflows, and promote components across environments.
+This tutorial walks through setting up a complete GitOps workflow using OpenRiti and Flux CD with this sample-gitops repository. You will configure Flux for resource synchronization, build and deploy a multi-component application using OpenRiti Workflows, and promote components across environments.
 
 **Learning objectives:**
 
-- Flux CD setup for OpenChoreo resource synchronization
+- Flux CD setup for OpenRiti resource synchronization
 - GitOps repository structure (platform vs. namespace organization)
-- Component building and deployment automation via OpenChoreo Workflows
+- Component building and deployment automation via OpenRiti Workflows
 - ComponentReleases and ReleaseBindings for environment promotion
 - Development to staging pipeline execution (bulk component promotion)
 
@@ -27,15 +27,15 @@ This tutorial walks through setting up a complete GitOps workflow using OpenChor
 
 ## Prerequisites
 
-### Install OpenChoreo
+### Install OpenRiti
 
-Follow the official documentation: [Try it out on k3d locally](https://openchoreo.dev/docs/getting-started/try-it-out/on-k3d-locally/)
+Follow the official documentation: [Try it out on k3d locally](https://openriti.dev/docs/getting-started/try-it-out/on-k3d-locally/)
 
 > [!WARNING]
-> Do **not** install the OpenChoreo default resources. Only create the **default clusterdataplane** and **clusterworkflowplane**.
+> Do **not** install the OpenRiti default resources. Only create the **default clusterdataplane** and **clusterworkflowplane**.
 
 > [!IMPORTANT]
-> The `main` branch of this repository requires OpenChoreo **v1.2.0 or later**. For earlier versions, use the [`release-v1.0`](https://github.com/openchoreo/sample-gitops/tree/release-v1.0) branch.
+> The `main` branch of this repository uses the `openriti.dev` API group, so it requires OpenRiti **v1.4.0 or later**. For OpenChoreo v1.2.x and v1.3.x, use the [`release-v1.3`](https://github.com/openriti-platform/sample-gitops/tree/release-v1.3) branch. For earlier versions, use the [`release-v1.0`](https://github.com/openriti-platform/sample-gitops/tree/release-v1.0) branch.
 
 ### Required Tools
 
@@ -58,7 +58,7 @@ kubectl apply -f https://github.com/fluxcd/flux2/releases/latest/download/instal
 
 ## Step 1: Fork and Clone the Sample Repository
 
-1. Navigate to the [sample-gitops](https://github.com/openchoreo/sample-gitops) GitHub repository.
+1. Navigate to the [sample-gitops](https://github.com/openriti-platform/sample-gitops) GitHub repository.
 2. Click **Fork** in the top-right corner.
 3. Clone your forked repository locally:
 
@@ -101,7 +101,7 @@ Update the `gitops-repo-url` parameter in each of the following workflow files t
 Commit and push all URL changes to your forked repository.
 
 > [!NOTE]
-> Only the GitOps repository URLs above point to your fork. The `repository.url` in the Doclet Component manifests and in the Step 6 WorkflowRuns refers to the application source code and stays as `https://github.com/openchoreo/sample-workloads.git`.
+> Only the GitOps repository URLs above point to your fork. The `repository.url` in the Doclet Component manifests and in the Step 6 WorkflowRuns refers to the application source code and stays as `https://github.com/openriti-platform/sample-workloads.git`.
 
 ### 2.3 Generate a GitHub PAT
 
@@ -114,7 +114,7 @@ Generate a [GitHub Personal Access Token (PAT)](https://docs.github.com/en/authe
 
 ## Step 3: Create Git Secrets
 
-[OpenChoreo Workflows](../namespaces/default/platform/workflows/README.md) need access to your repositories for cloning source code and pushing GitOps manifests. Store your GitHub PAT in the OpenBao secret store:
+[OpenRiti Workflows](../namespaces/default/platform/workflows/README.md) need access to your repositories for cloning source code and pushing GitOps manifests. Store your GitHub PAT in the OpenBao secret store:
 
 ```bash
 # Secret for cloning source repositories
@@ -143,8 +143,8 @@ This creates five resources:
 | **GitRepository** (`sample-gitops`) | Monitors the forked repository for changes |
 | **Kustomization** (`namespaces`) | Syncs the `namespaces/` directory |
 | **Kustomization** (`platform-shared`) | Syncs the `platform-shared/` directory |
-| **Kustomization** (`oc-demo-platform`) | Syncs the `platform/` directory; depends on namespaces and platform-shared |
-| **Kustomization** (`oc-demo-projects`) | Syncs the `projects/` directory; depends on oc-demo-platform |
+| **Kustomization** (`riti-demo-platform`) | Syncs the `platform/` directory; depends on namespaces and platform-shared |
+| **Kustomization** (`riti-demo-projects`) | Syncs the `projects/` directory; depends on riti-demo-platform |
 
 Flux uses `dependsOn` to enforce the correct apply order:
 
@@ -152,9 +152,9 @@ Flux uses `dependsOn` to enforce the correct apply order:
 graph TD
     A["GitRepository\n(sample-gitops)"] --> B["Kustomization\n(namespaces)"]
     A --> C["Kustomization\n(platform-shared)"]
-    B --> D["Kustomization\n(oc-demo-platform)"]
+    B --> D["Kustomization\n(riti-demo-platform)"]
     C --> D
-    D --> E["Kustomization\n(oc-demo-projects)"]
+    D --> E["Kustomization\n(riti-demo-projects)"]
 
     style A fill:#4a90d9,color:#fff
     style B fill:#6ab04c,color:#fff
@@ -206,7 +206,7 @@ kubectl get resources                      # doclet-nats, doclet-postgres
 If a Kustomization is not ready, its status message names the manifest that failed to apply:
 
 ```bash
-kubectl describe kustomization -n flux-system oc-demo-projects
+kubectl describe kustomization -n flux-system riti-demo-projects
 ```
 
 Each ProjectReleaseBinding provisions the project's namespace in its environment. Components are deployed into that namespace, so the bindings must be ready before the ReleaseBindings in Step 6 can deploy.
@@ -215,20 +215,20 @@ Each ProjectReleaseBinding provisions the project's namespace in its environment
 
 ## Step 6: Build and Deploy the Doclet Application
 
-The sample uses the **Doclet** application. Which is a multi-component system with two backend services and a frontend. The `postgres` DB and `nats` broker is deployed by default. Other components will be deployed by triggering OpenChoreo Workflow runs that build container images and create pull requests in your GitOps repository.
+The sample uses the **Doclet** application. Which is a multi-component system with two backend services and a frontend. The `postgres` DB and `nats` broker is deployed by default. Other components will be deployed by triggering OpenRiti Workflow runs that build container images and create pull requests in your GitOps repository.
 
 ### 6.1 Document Service
 
 ```bash
 kubectl apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowRun
 metadata:
   name: document-svc-manual-01
   namespace: default
   labels:
-    openchoreo.dev/project: "doclet"
-    openchoreo.dev/component: "document-svc"
+    openriti.dev/project: "doclet"
+    openriti.dev/component: "document-svc"
 spec:
   workflow:
     name: docker-gitops-release
@@ -244,7 +244,7 @@ spec:
         revision:
           branch: main
           commit: ""
-        url: https://github.com/openchoreo/sample-workloads.git
+        url: https://github.com/openriti-platform/sample-workloads.git
       workloadDescriptorPath: workload.yaml
 EOF
 ```
@@ -253,14 +253,14 @@ EOF
 
 ```bash
 kubectl apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowRun
 metadata:
   name: collab-svc-manual-01
   namespace: default
   labels:
-    openchoreo.dev/project: "doclet"
-    openchoreo.dev/component: "collab-svc"
+    openriti.dev/project: "doclet"
+    openriti.dev/component: "collab-svc"
 spec:
   workflow:
     kind: Workflow
@@ -276,7 +276,7 @@ spec:
         revision:
           branch: main
           commit: ""
-        url: https://github.com/openchoreo/sample-workloads.git
+        url: https://github.com/openriti-platform/sample-workloads.git
       workloadDescriptorPath: workload.yaml
 EOF
 ```
@@ -285,14 +285,14 @@ EOF
 
 ```bash
 kubectl apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowRun
 metadata:
   name: frontend-workflow-manual-01
   namespace: default
   labels:
-    openchoreo.dev/project: "doclet"
-    openchoreo.dev/component: "frontend"
+    openriti.dev/project: "doclet"
+    openriti.dev/component: "frontend"
 spec:
   workflow:
     kind: Workflow
@@ -308,13 +308,13 @@ spec:
         revision:
           branch: main
           commit: ""
-        url: https://github.com/openchoreo/sample-workloads.git
+        url: https://github.com/openriti-platform/sample-workloads.git
       workloadDescriptorPath: workload.yaml
 EOF
 ```
 
 > [!NOTE]
-> The source code for the Doclet application is available at [openchoreo/sample-workloads](https://github.com/openchoreo/sample-workloads/tree/main/project-doclet-app).
+> The source code for the Doclet application is available at [openriti-platform/sample-workloads](https://github.com/openriti-platform/sample-workloads/tree/main/project-doclet-app).
 
 
 ### 6.4 Merge the Pull Requests
@@ -363,7 +363,7 @@ After validating in the development environment, promote the entire **Doclet** p
 
 ```bash
 kubectl apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowRun
 metadata:
   name: bulk-release-manual-01
@@ -398,7 +398,7 @@ You should see ReleaseBindings for both the **development** and **staging** envi
 
 ## Step 8: Environment-Specific Overrides
 
-Different environments often require different configurations. For example, staging might use different database endpoints or log levels than development. In OpenChoreo, the **ReleaseBinding** defines environment-specific overrides.
+Different environments often require different configurations. For example, staging might use different database endpoints or log levels than development. In OpenRiti, the **ReleaseBinding** defines environment-specific overrides.
 
 ### Override types
 
@@ -415,7 +415,7 @@ This approach maintains ComponentRelease immutability, and the same release arti
 
 ### Rollback
 
-To roll back a component, update the `releaseName` in the ReleaseBinding to point to the previous ComponentRelease name and push the change. OpenChoreo handles the rest.
+To roll back a component, update the `releaseName` in the ReleaseBinding to point to the previous ComponentRelease name and push the change. OpenRiti handles the rest.
 
 ---
 

@@ -1,7 +1,7 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: oc-demo-projects
+  name: riti-demo-projects
   namespace: flux-system
 spec:
   interval: 5m
@@ -12,4 +12,4 @@ spec:
     kind: GitRepository
     name: sample-gitops
   dependsOn:
-    - name: oc-demo-platform
+    - name: riti-demo-platform

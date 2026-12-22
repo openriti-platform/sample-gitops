@@ -1,4 +1,4 @@
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ComponentType
 metadata:
   name: message-broker
@@ -71,9 +71,9 @@ spec:
                   image: ${workload.container.image}
                   imagePullPolicy: ${environmentConfigs.imagePullPolicy}
                   command: |
-                    ${has(workload.container.command) ? workload.container.command : oc_omit()}
+                    ${has(workload.container.command) ? workload.container.command : riti_omit()}
                   args: |
-                    ${has(workload.container.args) ? workload.container.args : oc_omit()}
+                    ${has(workload.container.args) ? workload.container.args : riti_omit()}
                   ports:
                     - name: tcp
                       containerPort: ${parameters.port}
@@ -177,4 +177,4 @@ spec:
               remoteRef:
                 key: ${file.remoteRef.key}
                 property: |
-                  ${has(file.remoteRef.property) ? file.remoteRef.property : oc_omit()}
+                  ${has(file.remoteRef.property) ? file.remoteRef.property : riti_omit()}
